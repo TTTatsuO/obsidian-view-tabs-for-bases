@@ -1,5 +1,12 @@
 import { debounce, Plugin, TFile, View } from 'obsidian';
-import { BasesController, getBasesController, isViewMenuOpen, restoreViewStateOnSwitch } from './internals/bases';
+import {
+	BasesController,
+	getBasesController,
+	getEmbeddedControllers,
+	isViewMenuOpen,
+	onBaseDrawn,
+	restoreViewStateOnSwitch,
+} from './internals/bases';
 import { ViewTabsForBasesSettingTab, ViewTabsForBasesSettings, DEFAULT_SETTINGS, parseTabPosition } from './settings';
 import { handleVimKey } from './internals/table';
 import { ViewConfigSection } from './view-config-section';
@@ -8,9 +15,9 @@ import { text } from './i18n';
 
 export default class ViewTabsForBasesPlugin extends Plugin {
 	settings: ViewTabsForBasesSettings = DEFAULT_SETTINGS;
-	private readonly tabs = new Map<View, ViewTabs>();
-	/** The view-state workaround on each open base: the controller it's on and how to remove it. */
-	private readonly restorers = new Map<View, { controller: BasesController; undo: () => void }>();
+	private readonly tabs = new Map<BasesController, ViewTabs>();
+	/** How to remove the view-state workaround from each base it's on. */
+	private readonly restorers = new Map<BasesController, () => void>();
 	private configSection: ViewConfigSection | null = null;
 	private readonly requestSync = debounce(() => this.sync(), 50, true);
 
@@ -41,6 +48,11 @@ export default class ViewTabsForBasesPlugin extends Plugin {
 		);
 
 		this.app.workspace.onLayoutReady(() => this.sync());
+		// Bases embedded in notes come and go without a workspace event
+		const stopWatching = onBaseDrawn(this.app, () => {
+			if (this.app.workspace.layoutReady) this.sync();
+		});
+		if (stopWatching) this.register(stopWatching);
 		this.registerEvent(this.app.workspace.on('layout-change', () => this.requestSync()));
 		this.registerEvent(this.app.workspace.on('active-leaf-change', () => this.requestSync()));
 		// Adding, renaming or deleting a view arrives as a save of the .base file
@@ -86,26 +98,28 @@ export default class ViewTabsForBasesPlugin extends Plugin {
 	}
 
 	/**
-	 * Attach tabs and the view-state workaround to every open base, as the settings ask,
-	 * and detach them from bases that were closed.
+	 * Attach tabs to every open or embedded base and the view-state workaround to every open
+	 * one, as the settings ask, and detach them from bases that were closed.
 	 */
 	private sync(): void {
-		const open = new Map<View, BasesController>();
+		const open = new Set<BasesController>();
 		for (const leaf of this.app.workspace.getLeavesOfType('bases')) {
 			const controller = getBasesController(leaf.view);
-			if (controller) open.set(leaf.view, controller);
+			if (controller) open.add(controller);
 		}
+		// The workaround moves the focus and scroll position, which in a note belong to the note
+		const withTabs = new Set([...open, ...getEmbeddedControllers(this.app)]);
 
-		// Detach first from bases that were closed, or whose view now has a different controller
-		for (const [view, tabs] of this.tabs) {
-			if (open.get(view) === tabs.controller) continue;
+		// Detach first from bases that were closed
+		for (const [controller, tabs] of this.tabs) {
+			if (withTabs.has(controller)) continue;
 			tabs.destroy();
-			this.tabs.delete(view);
+			this.tabs.delete(controller);
 		}
-		for (const [view, restorer] of this.restorers) {
-			if (open.get(view) === restorer.controller) continue;
-			restorer.undo();
-			this.restorers.delete(view);
+		for (const [controller, undo] of this.restorers) {
+			if (open.has(controller)) continue;
+			undo();
+			this.restorers.delete(controller);
 		}
 
 		const { tabPosition } = this.settings;
@@ -116,18 +130,20 @@ export default class ViewTabsForBasesPlugin extends Plugin {
 			);
 			const options = {
 				showIcons: this.settings.showIcons,
-				position: tabPosition,
 				wrap: this.settings.wrapTabs,
 			};
-			for (const [view, controller] of open) {
-				if (!this.tabs.has(view)) this.tabs.set(view, new ViewTabs(controller, options));
+			for (const controller of withTabs) {
+				if (this.tabs.has(controller)) continue;
+				// A note is too narrow for tabs beside the toolbar buttons, so in embeds they always go below
+				const position = open.has(controller) ? tabPosition : 'below';
+				this.tabs.set(controller, new ViewTabs(controller, { ...options, position }));
 			}
 		}
 		if (this.settings.restoreViewState) {
-			for (const [view, controller] of open) {
-				if (this.restorers.has(view)) continue;
+			for (const controller of open) {
+				if (this.restorers.has(controller)) continue;
 				const undo = restoreViewStateOnSwitch(controller);
-				if (undo) this.restorers.set(view, { controller, undo });
+				if (undo) this.restorers.set(controller, undo);
 			}
 		}
 	}
@@ -156,7 +172,7 @@ export default class ViewTabsForBasesPlugin extends Plugin {
 		this.tabs.clear();
 		this.configSection?.destroy();
 		this.configSection = null;
-		for (const { undo } of this.restorers.values()) undo();
+		for (const undo of this.restorers.values()) undo();
 		this.restorers.clear();
 	}
 }
