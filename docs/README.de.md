@@ -87,7 +87,7 @@ Außer Englisch und Japanisch wurden die Übersetzungen noch nicht von Mutterspr
 
 ## Einschränkungen
 
-- Tabs erscheinen nur, wenn eine `.base`-Datei in einem eigenen Tab geöffnet ist. In Notizen eingebettete Bases (`![[file.base]]` oder `base`-Codeblöcke) werden noch nicht unterstützt.
+- `base`-Codeblöcke erhalten noch keine Tabs. Mit `![[file.base]]` eingebettete Bases schon.
 - In ausgelagerten Fenstern funktionieren die Tabs, aber der Abschnitt **Tab-Einstellungen** erscheint nicht in **Configure view**. Verwende dort stattdessen das Kontextmenü des Tabs.
 - Nur für Desktop.
 - Obsidian bietet keine öffentliche API für die Werkzeugleiste von Bases oder deren Ansichtsliste, daher nutzt das Plugin hierfür interne Mechanismen von Obsidian. Ein zukünftiges Obsidian-Update könnte dazu führen, dass die Tabs nicht mehr erscheinen. In diesem Fall tut das Plugin einfach nichts: Deine Bases und Ansichten bleiben unverändert, und die Tab-Einstellungen bleiben in der Datei erhalten.

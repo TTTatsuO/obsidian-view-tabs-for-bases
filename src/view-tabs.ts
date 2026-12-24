@@ -80,7 +80,7 @@ export function cycleView(controller: BasesController, step: 1 | -1): void {
 	if (next !== null) selectView(controller, next);
 }
 
-/** The tab strip of one open base. */
+/** The tab strip of one open or embedded base. */
 export class ViewTabs {
 	private readonly containerEl: HTMLElement;
 	private readonly viewChangedRef: EventRef;

@@ -1,7 +1,7 @@
-import type { EventRef, View } from 'obsidian';
+import type { App, EventRef, View } from 'obsidian';
 
 // With the other files in src/internals/, the only place that touches non-public parts of
-// Obsidian. A Bases view (an open .base file) has a controller that lists the views and
+// Obsidian. A Bases view (an open or embedded .base file) has a controller that lists the views and
 // switches between them (checked on 1.14).
 // Nothing here throws: when something is unavailable these functions return null, false or an
 // empty value, and callers keep working with less.
@@ -20,6 +20,8 @@ export interface BasesController {
 	viewHeaderEl: HTMLElement;
 	query: {
 		views: BasesViewConfig[];
+		/** The .base file. Not set for a `base` code block. */
+		file?: unknown;
 		save(): void;
 	} | null;
 	/** The Bases core plugin, which knows each view type's icon. */
@@ -38,7 +40,16 @@ export interface BasesController {
 export function getBasesController(view: View | null | undefined): BasesController | null {
 	try {
 		if (!view || view.getViewType() !== 'bases') return null;
-		const controller = (view as unknown as { controller?: Partial<BasesController> }).controller;
+		return asBasesController((view as unknown as { controller?: unknown }).controller);
+	} catch {
+		return null;
+	}
+}
+
+/** The value as a controller if it has everything BasesController needs, or null. */
+function asBasesController(value: unknown): BasesController | null {
+	try {
+		const controller = value as Partial<BasesController> | null | undefined;
 		if (
 			!controller ||
 			typeof controller.getQueryViewNames !== 'function' ||
@@ -54,6 +65,76 @@ export function getBasesController(view: View | null | undefined): BasesControll
 	} catch {
 		return null;
 	}
+}
+
+/**
+ * The controllers of the .base files embedded in notes (![[file.base]]), also in canvases and
+ * hover previews. Embeds aren't workspace leaves, so there is no list of them. But every loaded
+ * controller listens to the vault's "config-changed" event with itself as the context, so the
+ * listeners of that event are the list (checked on 1.16).
+ */
+export function getEmbeddedControllers(app: App): BasesController[] {
+	try {
+		const listeners = (app.vault as unknown as { _?: Record<string, { ctx?: unknown }[] | undefined> })._?.['config-changed'];
+		if (!Array.isArray(listeners)) return [];
+		const found = new Set<BasesController>();
+		for (const { ctx } of listeners) {
+			const controller = asBasesController(ctx);
+			if (controller && isFileEmbed(controller)) found.add(controller);
+		}
+		return Array.from(found);
+	} catch {
+		return [];
+	}
+}
+
+/** Whether the controller belongs to an embedded .base file. A `base` code block has no file of its own. */
+function isFileEmbed(controller: BasesController): boolean {
+	return !!controller.query?.file && !!controller.viewHeaderEl.parentElement?.hasClass('bases-embed');
+}
+
+/**
+ * Calls back shortly after any base, embedded ones included, draws a view for the first time or
+ * changes its view type: it then asks the Bases core plugin for the view's factory. Embeds load
+ * while scrolling or typing, which no workspace event reports. Returns a function that stops
+ * this, or null when it can't be set up.
+ */
+export function onBaseDrawn(app: App, callback: () => void): (() => void) | null {
+	try {
+		const { internalPlugins } = app as unknown as {
+			internalPlugins?: { getPluginById?(id: string): { instance?: BasesCorePlugin } | null };
+		};
+		const target = internalPlugins?.getPluginById?.('bases')?.instance;
+		const original = target?.getViewFactory;
+		if (!target || typeof original !== 'function') return null;
+		const hadOwn = Object.prototype.hasOwnProperty.call(target, 'getViewFactory');
+		let active = true;
+
+		const patched = function (this: BasesCorePlugin, type: string): unknown {
+			// Wait until the base has finished drawing, but not until the next frame, so nothing flickers
+			if (active) {
+				queueMicrotask(() => {
+					if (active) callback();
+				});
+			}
+			return original.call(this, type);
+		};
+		target.getViewFactory = patched;
+
+		return () => {
+			active = false;
+			// Another plugin may have wrapped it later; then leave it, as it now only passes calls on
+			if (target.getViewFactory !== patched) return;
+			if (hadOwn) target.getViewFactory = original;
+			else delete (target as Partial<BasesCorePlugin>).getViewFactory;
+		};
+	} catch {
+		return null;
+	}
+}
+
+interface BasesCorePlugin {
+	getViewFactory: (this: BasesCorePlugin, type: string) => unknown;
 }
 
 /** The view names, or an empty list. */

@@ -27,7 +27,7 @@ Requires Obsidian 1.14.0 or later. Desktop only.
 
 ## Usage
 
-Open a `.base` file. Its views appear as tabs next to the result count.
+Open a `.base` file, or embed one in a note with `![[file.base]]`. Its views appear as tabs next to the result count, or below the toolbar in an embed, where there is less room. In an embed, switching tabs changes only what that embed shows; `![[file.base#View name]]` picks the view it starts on.
 
 ![A Projects base with its views shown as tabs next to "12 results": All projects, Board, Due soon, Gallery and By owner, each with its view type's icon. Board is selected and shows a kanban board](assets/tabs.png)
 
@@ -45,7 +45,7 @@ To switch views from the keyboard, assign hotkeys to **Switch to next view** and
 
 ### Plugin settings
 
-- **Where to show view tabs**: **Next to the result count** (the default), **Below the toolbar**, or **Don't show** to turn the tabs off everywhere.
+- **Where to show view tabs**: **Next to the result count** (the default), **Below the toolbar**, or **Don't show** to turn the tabs off everywhere. Embedded bases always use the row below the toolbar.
 - **Wrap view tabs**: below the toolbar, wrap tabs that don't fit onto more lines instead of scrolling sideways. Available only when **Where to show view tabs** is **Below the toolbar**.
 - **Show view type icons**: show each view's type icon (table, cards and so on) on its tab. On by default.
 - **Keep the selected cell when switching views**: see below.
@@ -87,7 +87,7 @@ Apart from English and Japanese, the translations haven't been reviewed by nativ
 
 ## Limitations
 
-- Tabs appear only for a `.base` file open in its own tab. Bases embedded in notes (`![[file.base]]` or `base` code blocks) aren't supported yet.
+- `base` code blocks don't get tabs yet. Bases embedded with `![[file.base]]` do, but the next/previous view commands and **Keep the selected cell when switching views** work only for a `.base` file open in its own tab.
 - In pop-out windows the tabs work, but the **Tab settings** section doesn't appear in **Configure view**. Use the tab's context menu there instead.
 - Desktop only.
 - Obsidian has no public API for the Bases toolbar or its list of views, so the plugin relies on Obsidian's internals for these. A future Obsidian update may stop the tabs from showing. If that happens, the plugin quietly does nothing: your bases and views are left untouched, and the tab settings stay in the file.
