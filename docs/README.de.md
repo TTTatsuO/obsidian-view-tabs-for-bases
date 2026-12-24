@@ -87,7 +87,7 @@ Außer Englisch und Japanisch wurden die Übersetzungen noch nicht von Mutterspr
 
 ## Einschränkungen
 
-- `base`-Codeblöcke erhalten noch keine Tabs. Mit `![[file.base]]` eingebettete Bases schon.
+- `base`-Codeblöcke erhalten noch keine Tabs. Mit `![[file.base]]` eingebettete Bases schon. Die Befehle für die nächste bzw. vorherige Ansicht und **Ausgewählte Zelle behalten** funktionieren dort aber nur bei einer in einem eigenen Tab geöffneten `.base`-Datei.
 - In ausgelagerten Fenstern funktionieren die Tabs, aber der Abschnitt **Tab-Einstellungen** erscheint nicht in **Configure view**. Verwende dort stattdessen das Kontextmenü des Tabs.
 - Nur für Desktop.
 - Obsidian bietet keine öffentliche API für die Werkzeugleiste von Bases oder deren Ansichtsliste, daher nutzt das Plugin hierfür interne Mechanismen von Obsidian. Ein zukünftiges Obsidian-Update könnte dazu führen, dass die Tabs nicht mehr erscheinen. In diesem Fall tut das Plugin einfach nichts: Deine Bases und Ansichten bleiben unverändert, und die Tab-Einstellungen bleiben in der Datei erhalten.

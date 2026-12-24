@@ -87,7 +87,7 @@ Le plugin suit la langue d’Obsidian. Il est disponible en English, العرب�
 
 ## Limites
 
-- Les blocs de code `base` n’ont pas encore d’onglets. Les bases intégrées avec `![[file.base]]` en ont.
+- Les blocs de code `base` n’ont pas encore d’onglets. Les bases intégrées avec `![[file.base]]` en ont. En revanche, les commandes de vue suivante/précédente et **Garder la cellule sélectionnée** ne fonctionnent que pour un fichier `.base` ouvert dans son propre onglet.
 - Dans les fenêtres détachées, les onglets fonctionnent, mais la section **Paramètres de l’onglet** n’apparaît pas dans **Configure view**. Utilisez plutôt le menu contextuel de l’onglet.
 - Ordinateur uniquement.
 - Obsidian ne propose pas d’API publique pour la barre d’outils des bases ni pour leur liste de vues ; le plugin s’appuie donc sur des mécanismes internes d’Obsidian. Une future mise à jour d’Obsidian pourrait empêcher les onglets de s’afficher. Dans ce cas, le plugin ne fait simplement plus rien : vos bases et vos vues restent intactes, et les réglages d’onglet restent dans le fichier.

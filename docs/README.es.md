@@ -87,7 +87,7 @@ Salvo el inglés y el japonés, las traducciones aún no han sido revisadas por 
 
 ## Limitaciones
 
-- Los bloques de código `base` aún no muestran pestañas. Las bases incrustadas con `![[file.base]]` sí.
+- Los bloques de código `base` aún no muestran pestañas. Las bases incrustadas con `![[file.base]]` sí. Sin embargo, los comandos de vista siguiente/anterior y **Mantener la celda seleccionada** solo funcionan con un archivo `.base` abierto en su propia pestaña.
 - En las ventanas emergentes las pestañas funcionan, pero la sección **Ajustes de pestaña** no aparece en **Configure view**. Usa en su lugar el menú contextual de la pestaña.
 - Solo para escritorio.
 - Obsidian no ofrece una API pública para la barra de herramientas de las bases ni para su lista de vistas, así que el plugin usa mecanismos internos de Obsidian para ello. Una futura actualización de Obsidian podría hacer que las pestañas dejen de aparecer. Si eso ocurre, el plugin simplemente no hace nada: tus bases y vistas no se modifican y los ajustes de pestaña se quedan en el archivo.
