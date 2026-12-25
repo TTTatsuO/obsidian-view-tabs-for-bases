@@ -79,6 +79,12 @@ views:
 
 因此，重新命名、複製或同步資料庫時，設定會一併保留。解除安裝外掛後，Obsidian 會忽略這個鍵，你也可以手動刪除。
 
+| 鍵 | 可用值 | 預設值 |
+|---|---|---|
+| `show` | `true`, `false` | `true` |
+| `color` | `red`, `orange`, `yellow`, `green`, `cyan`, `blue`, `purple`, `pink` | 無 |
+| `size` | `small`, `medium`, `large` | `medium` |
+
 ## 語言
 
 外掛會跟隨 Obsidian 的語言設定。支援的語言有：English、العربية、বাংলা、Català、Čeština、Dansk、Deutsch、Ελληνικά、Español、فارسی、Suomi、Français、עברית、Magyar、Bahasa Indonesia、Italiano、日本語、ខ្មែរ、한국어、Nederlands、Norsk、Polski、Português、Português do Brasil、Română、Русский、Slovenčina、Svenska、ไทย、Türkçe、Українська、Tiếng Việt、简体中文 和 繁體中文。其他語言會以英文顯示。

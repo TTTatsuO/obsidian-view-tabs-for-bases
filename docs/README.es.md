@@ -79,6 +79,12 @@ views:
 
 Así, los ajustes acompañan a la base cuando la renombras, la copias o la sincronizas. Si desinstalas el plugin, Obsidian ignora la clave, y puedes borrarla a mano.
 
+| Clave | Valores | Predeterminado |
+|---|---|---|
+| `show` | `true`, `false` | `true` |
+| `color` | `red`, `orange`, `yellow`, `green`, `cyan`, `blue`, `purple`, `pink` | ninguno |
+| `size` | `small`, `medium`, `large` | `medium` |
+
 ## Idiomas
 
 El plugin sigue el idioma de Obsidian. Está disponible en English, العربية, বাংলা, Català, Čeština, Dansk, Deutsch, Ελληνικά, Español, فارسی, Suomi, Français, עברית, Magyar, Bahasa Indonesia, Italiano, 日本語, ខ្មែរ, 한국어, Nederlands, Norsk, Polski, Português, Português do Brasil, Română, Русский, Slovenčina, Svenska, ไทย, Türkçe, Українська, Tiếng Việt, 简体中文 y 繁體中文. Los demás idiomas usan el inglés.

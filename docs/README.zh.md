@@ -79,6 +79,12 @@ views:
 
 因此，重命名、复制或同步数据库时，设置会随之保留。卸载插件后，Obsidian 会忽略这个键，你也可以手动删除它。
 
+| 键 | 可用值 | 默认值 |
+|---|---|---|
+| `show` | `true`, `false` | `true` |
+| `color` | `red`, `orange`, `yellow`, `green`, `cyan`, `blue`, `purple`, `pink` | 无 |
+| `size` | `small`, `medium`, `large` | `medium` |
+
 ## 语言
 
 插件跟随 Obsidian 的语言设置。支持的语言有：English、العربية、বাংলা、Català、Čeština、Dansk、Deutsch、Ελληνικά、Español、فارسی、Suomi、Français、עברית、Magyar、Bahasa Indonesia、Italiano、日本語、ខ្មែរ、한국어、Nederlands、Norsk、Polski、Português、Português do Brasil、Română、Русский、Slovenčina、Svenska、ไทย、Türkçe、Українська、Tiếng Việt、简体中文 和 繁體中文。其他语言会显示为英语。

@@ -79,6 +79,12 @@ views:
 
 そのため、Base の名前を変えたり、複製したり、同期したりしても、設定は一緒についていきます。プラグインをアンインストールしても、Obsidian はこのキーを無視します。不要なら手で消せます。
 
+| キー | 指定できる値 | 初期値 |
+|---|---|---|
+| `show` | `true`, `false` | `true` |
+| `color` | `red`, `orange`, `yellow`, `green`, `cyan`, `blue`, `purple`, `pink` | なし |
+| `size` | `small`, `medium`, `large` | `medium` |
+
 ## 対応言語
 
 プラグインの表示は、Obsidian の言語設定に従います。対応している言語は、English、العربية、বাংলা、Català、Čeština、Dansk、Deutsch、Ελληνικά、Español、فارسی、Suomi、Français、עברית、Magyar、Bahasa Indonesia、Italiano、日本語、ខ្មែរ、한국어、Nederlands、Norsk、Polski、Português、Português do Brasil、Română、Русский、Slovenčina、Svenska、ไทย、Türkçe、Українська、Tiếng Việt、简体中文、繁體中文 です。それ以外の言語では英語で表示されます。

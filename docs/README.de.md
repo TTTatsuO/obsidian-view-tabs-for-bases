@@ -79,6 +79,12 @@ views:
 
 Die Einstellungen bleiben daher erhalten, wenn du die Base umbenennst, kopierst oder synchronisierst. Wenn du das Plugin deinstallierst, ignoriert Obsidian den Schlüssel; du kannst ihn auch von Hand löschen.
 
+| Schlüssel | Werte | Standard |
+|---|---|---|
+| `show` | `true`, `false` | `true` |
+| `color` | `red`, `orange`, `yellow`, `green`, `cyan`, `blue`, `purple`, `pink` | keiner |
+| `size` | `small`, `medium`, `large` | `medium` |
+
 ## Sprachen
 
 Das Plugin folgt der Sprache von Obsidian. Es ist verfügbar auf English, العربية, বাংলা, Català, Čeština, Dansk, Deutsch, Ελληνικά, Español, فارسی, Suomi, Français, עברית, Magyar, Bahasa Indonesia, Italiano, 日本語, ខ្មែរ, 한국어, Nederlands, Norsk, Polski, Português, Português do Brasil, Română, Русский, Slovenčina, Svenska, ไทย, Türkçe, Українська, Tiếng Việt, 简体中文 und 繁體中文. Andere Sprachen fallen auf Englisch zurück.

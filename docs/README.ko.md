@@ -79,6 +79,12 @@ views:
 
 따라서 베이스의 이름을 바꾸거나 복사하거나 동기화해도 설정이 함께 유지됩니다. 플러그인을 제거하면 Obsidian은 이 키를 무시하며, 직접 삭제할 수도 있습니다.
 
+| 키 | 값 | 기본값 |
+|---|---|---|
+| `show` | `true`, `false` | `true` |
+| `color` | `red`, `orange`, `yellow`, `green`, `cyan`, `blue`, `purple`, `pink` | 없음 |
+| `size` | `small`, `medium`, `large` | `medium` |
+
 ## 언어
 
 플러그인은 Obsidian의 언어 설정을 따릅니다. 지원 언어는 English, العربية, বাংলা, Català, Čeština, Dansk, Deutsch, Ελληνικά, Español, فارسی, Suomi, Français, עברית, Magyar, Bahasa Indonesia, Italiano, 日本語, ខ្មែរ, 한국어, Nederlands, Norsk, Polski, Português, Português do Brasil, Română, Русский, Slovenčina, Svenska, ไทย, Türkçe, Українська, Tiếng Việt, 简体中文, 繁體中文입니다. 그 밖의 언어에서는 영어로 표시됩니다.

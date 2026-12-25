@@ -79,6 +79,12 @@ views:
 
 Les réglages suivent donc la base quand vous la renommez, la copiez ou la synchronisez. Si vous désinstallez le plugin, Obsidian ignore cette clé, et vous pouvez la supprimer à la main.
 
+| Clé | Valeurs | Par défaut |
+|---|---|---|
+| `show` | `true`, `false` | `true` |
+| `color` | `red`, `orange`, `yellow`, `green`, `cyan`, `blue`, `purple`, `pink` | aucune |
+| `size` | `small`, `medium`, `large` | `medium` |
+
 ## Langues
 
 Le plugin suit la langue d’Obsidian. Il est disponible en English, العربية, বাংলা, Català, Čeština, Dansk, Deutsch, Ελληνικά, Español, فارسی, Suomi, Français, עברית, Magyar, Bahasa Indonesia, Italiano, 日本語, ខ្មែរ, 한국어, Nederlands, Norsk, Polski, Português, Português do Brasil, Română, Русский, Slovenčina, Svenska, ไทย, Türkçe, Українська, Tiếng Việt, 简体中文 et 繁體中文. Les autres langues s’affichent en anglais.
